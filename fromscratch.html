@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Follow a hiking adventure in Frias, Peru, along mountain roads, past waterfalls, and up to a scenic mirador.">
+    <title>Frias Hiking Adventure | Forgotten Villages Forum</title>
+    <link rel="stylesheet" href="css/fromscratch.css">
+</head>
+<body>
+    <div class="photo-wall" aria-hidden="true">
+        <img src="assets/img/IMG-20260505-WA0064.jpg" alt="">
+        <img src="assets/img/IMG-20260505-WA0057.jpg" alt="">
+        <img src="assets/img/IMG-20260505-WA0024.jpg" alt="">
+        <img src="assets/img/IMG-20260505-WA0012.jpg" alt="">
+    </div>
+    <main class="title-screen">
+        <h1>My Frias Hiking Adventure</h1>
+        <a class="jump-link" href="#adventure">Jump to the adventure</a>
+    </main>
+    <section class="adventure-plan" id="adventure">
+        <h2>The Adventure</h2>
+        <div class="adventure-layout">
+            <div class="adventure-list">
+                <ol>
+                    <li>Get to Frias</li>
+                    <li>Follow the cobblestone road out of town up into the mountains
+                        <ul>
+                            <li>6 miles to the mirador</li>
+                            <li>12 miles to Altos de Poclus</li>
+                            <li>If you are looking for another adventure, check out La Meseta Andina —
+                                <div class="video-frame">
+                                    <iframe src="https://www.youtube.com/embed/vqm6E4ixNPM" title="Video of La Meseta Andina" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>Stick your head in the waterfall</li>
+                    <li>Reach the mirador</li>
+                    <li>Get some fire Frias soup and head on home</li>
+                </ol>
+            </div>
+            <aside class="profile-card" aria-label="Approximate Frias hike elevation profile">
+                <h2>Frias hike elevation</h2>
+                <p class="profile-summary">About 6.06 miles · roughly 3,300 feet of climbing</p>
+                <svg id="profile-chart" viewBox="0 0 360 230" role="img" aria-labelledby="profile-title profile-desc">
+                    <title id="profile-title">Approximate elevation profile</title>
+                    <desc id="profile-desc">Elevation rises from about 6,000 feet to 9,255 feet over 6.06 miles.</desc>
+                    <g class="chart-grid">
+                        <line x1="48" y1="25" x2="348" y2="25"></line>
+                        <line x1="48" y1="72" x2="348" y2="72"></line>
+                        <line x1="48" y1="119" x2="348" y2="119"></line>
+                        <line x1="48" y1="166" x2="348" y2="166"></line>
+                        <line x1="48" y1="25" x2="48" y2="166"></line>
+                        <line x1="147" y1="25" x2="147" y2="166"></line>
+                        <line x1="246" y1="25" x2="246" y2="166"></line>
+                        <line x1="345" y1="25" x2="345" y2="166"></line>
+                    </g>
+                    <g class="chart-labels">
+                        <text x="42" y="29" text-anchor="end">9,000</text>
+                        <text x="42" y="76" text-anchor="end">8,000</text>
+                        <text x="42" y="123" text-anchor="end">7,000</text>
+                        <text x="42" y="170" text-anchor="end">6,000</text>
+                        <text x="48" y="185" text-anchor="middle">0</text>
+                        <text x="147" y="185" text-anchor="middle">2</text>
+                        <text x="246" y="185" text-anchor="middle">4</text>
+                        <text x="345" y="185" text-anchor="middle">6</text>
+                        <text x="198" y="216" text-anchor="middle">Distance (miles)</text>
+                        <text transform="translate(12 100) rotate(-90)" text-anchor="middle">Elevation (feet)</text>
+                    </g>
+                    <path id="profile-area" class="chart-area"></path>
+                    <path id="profile-line" class="chart-line"></path>
+                    <line id="profile-cursor" class="chart-cursor" y1="25" y2="166" visibility="hidden"></line>
+                    <circle id="profile-marker" class="chart-marker" r="4" visibility="hidden"></circle>
+                    <rect id="profile-hitarea" x="48" y="25" width="300" height="141" fill="transparent"></rect>
+                </svg>
+                <output id="profile-tooltip" class="profile-tooltip">Hover over the graph for an estimate</output>
+                <p class="profile-note">Approximate readings from the Google Earth profile</p>
+            </aside>
+        </div>
+    </section>
+    <footer class="page-footer">
+        <a href="index.html">Learn More</a>
+        <a href="webapp.html">Play Llama Dash</a>
+    </footer>
+    <script>
+        (() => {
+            const samples = [
+                [0, 6000], [.4, 6110], [.8, 6310], [1.2, 6670],
+                [1.6, 7050], [2, 7380], [2.4, 7580], [2.8, 7800],
+                [3.2, 8100], [3.6, 8230], [4, 8500], [4.4, 8680],
+                [4.8, 8840], [5.2, 8970], [5.6, 9120], [6.06, 9255]
+            ];
+            const x = mile => 48 + mile / 6.06 * 300;
+            const y = feet => 166 - (feet - 6000) / 3000 * 141;
+            const path = samples.map(([mile, feet], i) => `${i ? 'L' : 'M'}${x(mile).toFixed(1)},${y(feet).toFixed(1)}`).join(' ');
+            document.getElementById('profile-line').setAttribute('d', path);
+            document.getElementById('profile-area').setAttribute('d', `${path} L348,166 L48,166 Z`);
+            const chart = document.getElementById('profile-chart');
+            const hitarea = document.getElementById('profile-hitarea');
+            const marker = document.getElementById('profile-marker');
+            const cursor = document.getElementById('profile-cursor');
+            const tooltip = document.getElementById('profile-tooltip');
+            hitarea.addEventListener('pointermove', event => {
+                const point = chart.createSVGPoint();
+                point.x = event.clientX; point.y = event.clientY;
+                const local = point.matrixTransform(chart.getScreenCTM().inverse());
+                const mile = Math.max(0, Math.min(6.06, (local.x - 48) / 300 * 6.06));
+                let i = samples.findIndex(sample => sample[0] >= mile);
+                if (i < 1) i = 1;
+                const [m0, e0] = samples[i - 1], [m1, e1] = samples[i];
+                const elevation = Math.round(e0 + (e1 - e0) * (mile - m0) / (m1 - m0));
+                const cx = x(mile), cy = y(elevation);
+                marker.setAttribute('cx', cx); marker.setAttribute('cy', cy);
+                cursor.setAttribute('x1', cx); cursor.setAttribute('x2', cx);
+                marker.setAttribute('visibility', 'visible'); cursor.setAttribute('visibility', 'visible');
+                tooltip.textContent = `${mile.toFixed(1)} mi · about ${elevation.toLocaleString()} ft`;
+            });
+            hitarea.addEventListener('pointerleave', () => {
+                marker.setAttribute('visibility', 'hidden'); cursor.setAttribute('visibility', 'hidden');
+                tooltip.textContent = 'Hover over the graph for an estimate';
+            });
+        })();
+    </script>
+</body>
+</html>

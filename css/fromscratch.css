@@ -1,0 +1,201 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+}
+
+.profile-card {
+    width: 100%;
+    min-width: 0;
+    padding: 1rem 1rem 0.8rem;
+    border: 1px solid rgb(255 255 255 / 75%);
+    border-radius: 16px;
+    color: #28352f;
+    background: rgb(255 253 248 / 94%);
+    box-shadow: 0 10px 30px rgb(21 31 25 / 22%);
+    font-family: Arial, sans-serif;
+}
+
+.profile-card h2 {
+    margin: 0;
+    font: 700 1rem Georgia, serif;
+}
+
+.profile-summary {
+    margin: 0.3rem 0 0;
+    color: #52635a;
+    font-size: 0.76rem;
+}
+
+#profile-chart {
+    display: block;
+    width: 100%;
+    margin-top: 0.35rem;
+    overflow: visible;
+    touch-action: none;
+}
+
+.chart-grid line {
+    stroke: #d9ded8;
+    stroke-width: 1;
+}
+
+.chart-labels {
+    fill: #5e6a62;
+    font: 10px Arial, sans-serif;
+}
+
+.chart-area {
+    fill: #79a38a;
+    fill-opacity: 0.24;
+}
+
+.chart-line {
+    fill: none;
+    stroke: #426e54;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chart-cursor {
+    stroke: #d27f38;
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+}
+
+.chart-marker {
+    fill: #d27f38;
+    stroke: white;
+    stroke-width: 2;
+    pointer-events: none;
+}
+
+.profile-tooltip {
+    display: block;
+    min-height: 1.1rem;
+    color: #32483a;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.profile-note {
+    margin: 0.4rem 0 0;
+    color: #68766c;
+    font-size: 0.66rem;
+    text-align: right;
+}
+
+.photo-wall {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+}
+
+.photo-wall img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: cover;
+}
+
+.title-screen {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+h1 {
+    max-width: calc(100% - 2rem);
+    padding: 0.5em 0.75em;
+    color: white;
+    background: rgb(24 33 29 / 55%);
+    font-family: Georgia, serif;
+    text-align: center;
+    text-shadow: 0 2px 8px rgb(0 0 0 / 55%);
+}
+
+.adventure-plan {
+    position: relative;
+    z-index: 1;
+    padding: 2.5rem clamp(1.25rem, 5vw, 4rem);
+    color: #28352f;
+    background: #f7f2e8;
+    font-family: Georgia, serif;
+}
+
+.adventure-plan > h2,
+.adventure-layout {
+    width: min(100%, 76rem);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.adventure-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+    align-items: start;
+    gap: clamp(2rem, 5vw, 5rem);
+}
+
+.adventure-list {
+    min-width: 0;
+}
+
+@media (max-width: 760px) {
+    .adventure-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+.jump-link {
+    margin-top: 0.5rem;
+    padding: 0.65rem 1rem;
+    border-radius: 999px;
+    color: #28352f;
+    background: #f7f2e8;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.jump-link:hover {
+    background: #fff;
+}
+
+.video-frame {
+    width: min(100%, 40rem);
+    aspect-ratio: 16 / 9;
+    margin-top: 1rem;
+}
+
+.video-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.page-footer {
+    position: relative;
+    z-index: 1;
+    padding: 1.5rem;
+    background: #f7f2e8;
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    text-align: center;
+}
+
+.page-footer a {
+    color: #426e54;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+}
